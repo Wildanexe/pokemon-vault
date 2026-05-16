@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE CHAMBER | CHARIZARD EX SIR</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Urbanist:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Urbanist', 'sans-serif'],
+                        mono: ['Space Grotesk', 'monospace'],
+                    },
+                    colors: {
+                        vaultBlack: '#050505',
+                        vaultDark: '#0B0C10',
+                        vaultAccent: '#00F3FF',
+                        vaultFire: '#FF4500',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #050505; color: white; cursor: crosshair; }
+        
+        .glass {
+            background: rgba(11, 12, 16, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* 3D Stage Setup */
+        .stage {
+            perspective: 2000px;
+        }
+
+        .card-container {
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+        }
+
+        .holo-foil {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                125deg,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0) 40%,
+                rgba(0,243,255,0.3) 45%,
+                rgba(188,0,255,0.3) 50%,
+                rgba(255,69,0,0.3) 55%,
+                rgba(255,255,255,0) 60%,
+                rgba(255,255,255,0) 100%
+            );
+            background-size: 250% 250%;
+            mix-blend-mode: color-dodge;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .group:hover .holo-foil { opacity: 1; }
+
+        /* Chart Animation */
+        @keyframes drawPath {
+            to { stroke-dashoffset: 0; }
+        }
+        .chart-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawPath 2s ease-out forwards;
+        }
+
+        .glow-button {
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="font-sans overflow-x-hidden">
+
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-6 h-6 bg-vaultAccent rounded-sm rotate-45 group-hover:rotate-[225deg] transition-all duration-700"></div>
+                <span class="font-mono font-bold tracking-[0.2em] text-sm text-gray-400 group-hover:text-white transition-colors">BACK TO NEXUS</span>
+            </a>
+            
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex flex-col items-end">
+                    <span class="text-[8px] font-mono text-vaultAccent tracking-[0.3em] uppercase">Market Pulse</span>
+                    <span class="text-[10px] font-mono text-green-400">ONLINE // STABLE</span>
+                </div>
+                <div class="w-px h-8 bg-white/10 mx-2"></div>
+                <button class="w-10 h-10 flex items-center justify-center border border-white/10 rounded-full hover:bg-white hover:text-black transition-all">
+                    <i class="fa-solid fa-cart-shopping text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-20 px-6 max-w-7xl mx-auto min-h-screen grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        
+        <!-- LEFT SIDE: THE ASSET (Large Interactive Card) -->
+        <div class="stage flex justify-center">
+            <div id="product-card" class="card-container relative w-[360px] md:w-[450px] aspect-[3/4.2] group cursor-none">
+                <div class="holo-foil" id="holo-foil"></div>
+                
+                <div class="absolute inset-0 bg-vaultFire/20 blur-[100px] opacity-30 group-hover:opacity-60 transition-opacity"></div>
+                
+                <div class="relative h-full w-full glass border-white/20 rounded-3xl p-6 overflow-hidden flex flex-col justify-between">
+                    <!-- Card Top Info -->
+                    <div class="flex justify-between items-start font-mono text-[10px] text-gray-500">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-white font-bold tracking-widest">ASSET ID: #8804-X</span>
+                            <span>CERTIFIED BY WILDAN.VAULT</span>
+                        </div>
+                        <div class="bg-vaultFire/10 text-vaultFire border border-vaultFire/30 px-2 py-1 rounded-sm font-bold">
+                            HP 330 🔥
+                        </div>
+                    </div>
+
+                    <!-- Main Large Image -->
+                    <div class="flex-grow my-6 bg-black/40 border border-white/5 rounded-xl overflow-hidden relative">
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/8804782157981714435_0" 
+                             class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <h2 class="text-2xl font-black uppercase tracking-tighter">Charizard ex</h2>
+                            <p class="text-[10px] font-mono text-gray-400 uppercase tracking-widest">Obsidian Flames // SIR</p>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Specs -->
+                    <div class="border-t border-white/10 pt-4 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-mono text-gray-500 uppercase tracking-[0.2em]">Authenticity</span>
+                            <span class="text-xs font-bold text-vaultAccent">PSA 10 GEM MINT</span>
+                        </div>
+                        <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-vaultAccent w-[98%] shadow-[0_0_10px_#00F3FF]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: ANALYTICS & DATA -->
+        <div class="flex flex-col gap-10">
+            <div>
+                <div class="inline-flex items-center gap-3 mb-4">
+                    <span class="h-px w-8 bg-vaultAccent"></span>
+                    <span class="text-[10px] font-mono text-vaultAccent uppercase tracking-[0.4em]">Asset Analysis</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none mb-6">
+                    BURNING <br> <span class="text-gray-600">DARKNESS</span>
+                </h1>
+                <p class="text-gray-400 font-light text-lg leading-relaxed">
+                    Visual langka ini adalah representasi dari era <span class="text-white italic">Obsidian Flames</span>. Kelangkaannya mencapai tingkat 0.02% dari setiap booster box yang diproduksi.
+                </p>
+            </div>
+
+            <!-- Price Ticker Graph (SVG) -->
+            <div class="glass p-6 rounded-2xl relative overflow-hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="font-mono text-xs uppercase tracking-widest text-gray-500">Price Performance (6M)</h3>
+                    <span class="text-green-400 font-mono text-xs">+24.5% ▲</span>
+                </div>
+                <div class="h-32 w-full relative">
+                    <svg class="w-full h-full" viewBox="0 0 400 100" preserveAspectRatio="none">
+                        <path class="chart-path" d="M0,80 L50,85 L100,60 L150,65 L200,40 L250,45 L300,20 L350,25 L400,10" 
+                              fill="none" stroke="#00F3FF" stroke-width="3" />
+                        <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00F3FF;stop-opacity:0.2" />
+                            <stop offset="100%" style="stop-color:#00F3FF;stop-opacity:0" />
+                        </linearGradient>
+                        <path d="M0,80 L50,85 L100,60 L150,65 L200,40 L250,45 L300,20 L350,25 L400,10 L400,100 L0,100 Z" 
+                              fill="url(#grad)" />
+                    </svg>
+                </div>
+                <div class="flex justify-between mt-4 font-mono text-[8px] text-gray-600 uppercase tracking-widest">
+                    <span>JAN</span><span>MAR</span><span>MAY</span><span>JUL</span><span>SEP</span><span>NOV</span>
+                </div>
+            </div>
+
+            <!-- Price & CTA -->
+            <div class="flex flex-col md:flex-row items-center gap-6">
+                <div class="flex-grow w-full md:w-auto glass border-vaultAccent/30 p-6 rounded-2xl">
+                    <span class="text-[9px] font-mono text-gray-500 uppercase tracking-widest block mb-1">Current Valuation</span>
+                    <span class="text-4xl font-black font-mono tracking-tighter text-vaultAccent">$2,450.00</span>
+                </div>
+                <button class="glow-button w-full md:w-auto h-20 px-12 bg-vaultAccent text-black font-black uppercase tracking-widest hover:scale-105 transition-all duration-300">
+                    SECURE IN VAULT
+                </button>
+            </div>
+
+            <!-- Footer Details -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-8 pt-8 border-t border-white/5">
+                <div>
+                    <span class="block text-[8px] font-mono text-gray-600 uppercase tracking-[0.2em] mb-1">Rarity</span>
+                    <span class="text-xs font-bold uppercase">Special Illustration</span>
+                </div>
+                <div>
+                    <span class="block text-[8px] font-mono text-gray-600 uppercase tracking-[0.2em] mb-1">Set Number</span>
+                    <span class="text-xs font-bold uppercase">223 / 197</span>
+                </div>
+                <div>
+                    <span class="block text-[8px] font-mono text-gray-600 uppercase tracking-[0.2em] mb-1">Vault Status</span>
+                    <span class="text-xs font-bold uppercase text-green-400">Available</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const card = document.getElementById('product-card');
+        const holo = document.getElementById('holo-foil');
+
+        // 3D Tilt Interaction
+        document.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = (y - centerY) / 15;
+            const rotateY = (centerX - x) / 15;
+
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            
+            // Holographic light follow
+            const shineX = (x / rect.width) * 100;
+            const shineY = (y / rect.height) * 100;
+            holo.style.backgroundPosition = `${shineX}% ${shineY}%`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE VAULT | COMMANDER DASHBOARD</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Urbanist:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Urbanist', 'sans-serif'],
+                        mono: ['Space Grotesk', 'monospace'],
+                    },
+                    colors: {
+                        vaultBlack: '#050505',
+                        vaultDark: '#0B0C10',
+                        vaultAccent: '#00F3FF',
+                        vaultPurple: '#BC00FF',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #050505; color: white; }
+        
+        .glass {
+            background: rgba(11, 12, 16, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-card:hover {
+            border-color: rgba(0, 243, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        /* Profile Glitch Effect */
+        @keyframes glitch {
+            0% { clip: rect(44px, 450px, 56px, 0); }
+            20% { clip: rect(12px, 450px, 98px, 0); }
+            /* ... simple glitch ... */
+        }
+
+        .progress-ring {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="font-sans overflow-x-hidden">
+
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-6 h-6 bg-vaultAccent rounded-sm rotate-45 group-hover:rotate-[225deg] transition-all duration-700"></div>
+                <span class="font-mono font-bold tracking-[0.2em] text-sm">POKEMON.VAULT</span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 font-mono text-[10px] uppercase tracking-widest text-gray-400">
+                <a href="catalog.html" class="hover:text-white transition-colors">The Archive</a>
+                <a href="#" class="text-white border-b border-vaultAccent pb-1">My Vault</a>
+                <button class="bg-white/5 border border-white/10 px-4 py-1.5 rounded-full text-white hover:bg-white hover:text-black transition-all">
+                    LOGOUT // 0x88...X
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-20 px-6 max-w-7xl mx-auto min-h-screen">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            <!-- User Profile Card -->
+            <div class="lg:col-span-2 glass p-8 rounded-3xl flex flex-col md:flex-row gap-8 items-center border-l-4 border-l-vaultAccent">
+                <div class="relative w-32 h-32">
+                    <img src="https://placehold.co/200x200/0B0C10/00F3FF?text=USER" class="rounded-full border-2 border-vaultAccent p-1">
+                    <div class="absolute -bottom-2 -right-2 bg-vaultAccent text-black text-[10px] font-black px-2 py-1 rounded-sm uppercase tracking-tighter">LVL 42</div>
+                </div>
+                <div class="text-center md:text-left flex-grow">
+                    <h1 class="text-4xl font-black uppercase tracking-tighter mb-2">Wildan <span class="text-gray-600">The Collector</span></h1>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                        <span class="font-mono text-[10px] text-gray-500 uppercase tracking-widest"><i class="fa-solid fa-shield-halved text-vaultAccent mr-2"></i> Rank: Elite Guardian</span>
+                        <span class="font-mono text-[10px] text-gray-500 uppercase tracking-widest"><i class="fa-solid fa-location-dot text-vaultAccent mr-2"></i> Nexus Sector 7</span>
+                    </div>
+                </div>
+                <div class="w-full md:w-auto h-px md:w-px md:h-16 bg-white/10"></div>
+                <div class="text-center">
+                    <span class="block text-[8px] font-mono text-gray-600 uppercase tracking-widest mb-1">Vault Worth</span>
+                    <span class="text-3xl font-black font-mono text-vaultAccent tracking-tighter">$12,450.00</span>
+                </div>
+            </div>
+
+            <!-- Portfolio Element Distribution -->
+            <div class="glass p-8 rounded-3xl flex flex-col justify-between">
+                <h3 class="font-mono text-[10px] uppercase tracking-widest text-gray-500 mb-6">Element Distribution</h3>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-[10px] font-mono mb-1 uppercase"><span>Fire</span><span>65%</span></div>
+                        <div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-orange-500 w-[65%] shadow-[0_0_10px_#FF4500]"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[10px] font-mono mb-1 uppercase"><span>Psychic</span><span>25%</span></div>
+                        <div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-vaultPurple w-[25%] shadow-[0_0_10px_#BC00FF]"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[10px] font-mono mb-1 uppercase"><span>Electric</span><span>10%</span></div>
+                        <div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-yellow-400 w-[10%] shadow-[0_0_10px_#FFD700]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <h2 class="text-2xl font-black uppercase tracking-tighter">Secured <span class="text-gray-500 underline decoration-vaultAccent">Assets</span></h2>
+                <p class="font-mono text-[10px] text-gray-500 uppercase tracking-widest mt-1">Total 12 Cards in Vault</p>
+            </div>
+            <button class="text-[10px] font-mono text-vaultAccent border border-vaultAccent/30 px-4 py-2 hover:bg-vaultAccent hover:text-black transition-all">
+                EXPORT DATA // PDF
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Asset Item 1 -->
+            <div class="glass p-4 rounded-2xl group cursor-pointer hover:bg-white/5 transition-all">
+                <div class="aspect-[3/4] rounded-xl overflow-hidden mb-4 relative">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/8804782157981714435_0" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute top-2 left-2 bg-vaultBlack/80 text-[8px] font-mono p-1 border border-white/10 uppercase tracking-widest">PSA 10</div>
+                </div>
+                <h4 class="font-bold text-sm uppercase tracking-tight">Charizard ex</h4>
+                <div class="flex justify-between items-center mt-3 pt-3 border-t border-white/5">
+                    <span class="text-[9px] font-mono text-gray-500">Value</span>
+                    <span class="text-xs font-bold text-vaultAccent">$2,450.00</span>
+                </div>
+                <div class="flex justify-between items-center mt-1">
+                    <span class="text-[9px] font-mono text-gray-500">Profit</span>
+                    <span class="text-[9px] font-mono text-green-400">+12.4%</span>
+                </div>
+            </div>
+
+            <!-- Asset Item 2 -->
+            <div class="glass p-4 rounded-2xl group cursor-pointer hover:bg-white/5 transition-all">
+                <div class="aspect-[3/4] rounded-xl overflow-hidden mb-4 relative">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/1977513922147494285_0" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute top-2 left-2 bg-vaultBlack/80 text-[8px] font-mono p-1 border border-white/10 uppercase tracking-widest text-vaultAccent">BGS 9.5</div>
+                </div>
+                <h4 class="font-bold text-sm uppercase tracking-tight">Mewtwo VSTAR</h4>
+                <div class="flex justify-between items-center mt-3 pt-3 border-t border-white/5">
+                    <span class="text-[9px] font-mono text-gray-500">Value</span>
+                    <span class="text-xs font-bold text-vaultAccent">$1,120.00</span>
+                </div>
+                <div class="flex justify-between items-center mt-1">
+                    <span class="text-[9px] font-mono text-gray-500">Profit</span>
+                    <span class="text-[9px] font-mono text-green-400">+5.2%</span>
+                </div>
+            </div>
+
+            <!-- Asset Item 3 -->
+            <div class="glass p-4 rounded-2xl group cursor-pointer hover:bg-white/5 transition-all opacity-60">
+                <div class="aspect-[3/4] rounded-xl overflow-hidden mb-4 flex items-center justify-center border-2 border-dashed border-white/10">
+                    <div class="text-center">
+                        <i class="fa-solid fa-plus text-vaultAccent mb-2"></i>
+                        <p class="text-[8px] font-mono uppercase tracking-widest text-gray-500">Add New<br>Asset</p>
+                    </div>
+                </div>
+                <h4 class="font-bold text-sm uppercase tracking-tight text-gray-700">Empty Slot</h4>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Dashboard Loading Animation
+        window.addEventListener('load', () => {
+            console.log("Vault Interface: Online");
+        });
+    </script>
+</body>
+</html>

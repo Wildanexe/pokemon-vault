@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POKEMON VAULT | The Nexus</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Urbanist:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Urbanist', 'sans-serif'],
+                        mono: ['Space Grotesk', 'monospace'],
+                    },
+                    colors: {
+                        vaultBlack: '#050505',
+                        vaultDark: '#0B0C10',
+                        vaultAccent: '#00F3FF', // Default Cyan
+                        vaultPurple: '#BC00FF',
+                        vaultOrange: '#FF4500',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Agency-Class Glassmorphism & Effects */
+        .glass {
+            background: rgba(11, 12, 16, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* The "Wah" Holographic Foil Effect */
+        .holo-shine {
+            background: linear-gradient(
+                125deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0) 30%,
+                rgba(0, 243, 255, 0.3) 40%,
+                rgba(188, 0, 255, 0.3) 50%,
+                rgba(255, 69, 0, 0.3) 60%,
+                rgba(255, 255, 255, 0) 70%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            background-size: 200% 200%;
+            mix-blend-mode: color-dodge;
+            pointer-events: none;
+            transition: background-position 0.15s ease-out;
+        }
+
+        /* Smooth Custom Cursor */
+        #custom-cursor {
+            width: 20px;
+            height: 20px;
+            background: #00F3FF;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Marquee Animation for Market Ticker */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+
+        /* Text Reflection */
+        .reflect-text {
+            -webkit-box-reflect: below -10px linear-gradient(transparent, rgba(255,255,255,0.1));
+        }
+
+        /* Dynamic Theme Transitions */
+        .theme-transition {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-vaultBlack text-white theme-transition overflow-x-hidden selection:bg-vaultAccent selection:text-black">
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" class="hidden md:block"></div>
+
+    <!-- Background Ambient Glow -->
+    <div id="ambient-glow" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
+        <div class="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-vaultAccent opacity-10 blur-[120px] rounded-full theme-transition"></div>
+        <div class="absolute bottom-[-5%] left-[-5%] w-[400px] h-[400px] bg-vaultPurple opacity-10 blur-[100px] rounded-full theme-transition"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-2 group cursor-pointer">
+                <div class="w-8 h-8 bg-vaultAccent rounded-sm rotate-45 group-hover:rotate-[225deg] transition-all duration-700"></div>
+                <span class="font-mono font-bold tracking-[0.2em] text-lg">WILDAN.VAULT</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-10 font-mono text-[11px] uppercase tracking-widest text-gray-400">
+                <a href="catalog.html" class="hover:text-vaultAccent transition-colors">The Archive</a>
+                <a href="#" class="hover:text-vaultAccent transition-colors">Market Live</a>
+                <a href="vault.html" class="hover:text-vaultAccent transition-colors">My Vault</a>
+            </div>
+
+            <button class="px-6 py-2 border border-vaultAccent text-vaultAccent font-mono text-xs hover:bg-vaultAccent hover:text-black transition-all duration-300">
+                CONNECT VAULT
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 px-6 z-10">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- Left Side: Copywriting -->
+            <div class="flex flex-col gap-8">
+                <div class="inline-flex items-center gap-3 px-4 py-1.5 glass border-white/10 w-fit rounded-full">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-vaultAccent opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-vaultAccent"></span>
+                    </span>
+                    <span class="font-mono text-[10px] tracking-[0.3em] uppercase text-gray-300">AGENCY CLASS TCG PLATFORM</span>
+                </div>
+
+                <h1 class="text-6xl md:text-8xl font-black leading-[0.9] uppercase reflect-text">
+                    LEGACY <br>
+                    <span id="hero-accent" class="text-transparent bg-clip-text bg-gradient-to-r from-vaultAccent to-vaultPurple theme-transition">IN YOUR</span><br>
+                    HANDS.
+                </h1>
+
+                <p class="text-gray-400 max-w-lg text-lg font-light leading-relaxed">
+                    Bukan sekadar koleksi, ini adalah perburuan aset digital paling langka. Masuk ke dalam <span class="text-white font-bold italic">Vault</span> kami dan temukan kartu impianmu.
+                </p>
+
+                <!-- Element Switcher -->
+                <div class="flex flex-col gap-4 mt-4">
+                    <p class="font-mono text-[10px] text-gray-500 tracking-widest uppercase">Pilih Chamber Elemen:</p>
+                    <div class="flex gap-4">
+                        <button onclick="changeTheme('electric')" class="w-12 h-12 glass border-vaultAccent flex items-center justify-center hover:scale-110 transition-transform">⚡</button>
+                        <button onclick="changeTheme('fire')" class="w-12 h-12 glass border-vaultOrange flex items-center justify-center hover:scale-110 transition-transform">🔥</button>
+                        <button onclick="changeTheme('psychic')" class="w-12 h-12 glass border-vaultPurple flex items-center justify-center hover:scale-110 transition-transform">👁️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: 3D Holographic Card -->
+            <div class="flex justify-center items-center perspective-[1500px]">
+                <div id="card-3d" class="relative w-[340px] h-[480px] transition-transform duration-150 ease-out preserve-3d cursor-pointer">
+                    <!-- Card Shadow Base -->
+                    <div class="absolute inset-0 bg-vaultAccent/20 blur-[60px] opacity-50 group-hover:opacity-100 theme-transition"></div>
+                    
+                    <!-- Main Card Container -->
+                    <div class="relative w-full h-full glass border-white/20 rounded-[20px] p-4 overflow-hidden group">
+                        
+                        <!-- Holo Shine Overlay -->
+                        <div id="holo-shine" class="absolute inset-0 holo-shine opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"></div>
+
+                        <!-- Card UI Content -->
+                        <div class="relative z-10 h-full flex flex-col justify-between border border-white/5 p-2">
+                            <div class="flex justify-between items-center font-mono text-[10px] text-gray-400">
+                                <span>STAGE 2 POKEMON</span>
+                                <span id="card-hp" class="font-bold text-vaultAccent theme-transition">HP 330 🔥</span>
+                            </div>
+
+                            <!-- Image Frame -->
+                            <div class="flex-grow my-4 bg-black/50 border border-white/10 rounded-lg overflow-hidden relative">
+                                <img id="card-art" src="http://googleusercontent.com/image_collection/image_retrieval/8804782157981714435_0" alt="Card Art" class="w-full h-full object-cover">
+                                <div class="absolute bottom-2 left-2 bg-black/60 px-2 py-1 text-[9px] font-mono border border-white/10">
+                                    CHARIZARD ex // SIR
+                                </div>
+                            </div>
+
+                            <!-- Card Data -->
+                            <div class="space-y-3 pt-2 border-t border-white/5">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-bold tracking-tight uppercase">Burning Darkness</span>
+                                    <span class="text-xs font-mono">180+</span>
+                                </div>
+                                <p class="text-[9px] text-gray-400 font-light italic">
+                                    Serangan ini memberikan 30 kerusakan tambahan untuk setiap kartu hadiah yang telah diambil lawan Anda.
+                                </p>
+                                <div class="flex justify-between items-center pt-2">
+                                    <div class="bg-vaultAccent/10 text-vaultAccent px-2 py-0.5 text-[8px] font-bold border border-vaultAccent/20 theme-transition">PSA 10 GEM MINT</div>
+                                    <div class="font-mono text-sm tracking-tighter">$2,450.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Ticker Footer -->
+    <div class="fixed bottom-0 w-full glass border-t border-white/5 py-4 z-50 overflow-hidden">
+        <div class="animate-marquee">
+            <div class="flex gap-16 font-mono text-[10px] tracking-widest text-gray-500 uppercase px-8">
+                <span>CHARIZARD EX (SIR) <span class="text-green-400">▲ +12.4%</span></span>
+                <span>MEWTWO VSTAR <span class="text-green-400">▲ +5.2%</span></span>
+                <span>PIKACHU VMAX <span class="text-red-500">▼ -2.1%</span></span>
+                <span>GIRATINA V (ALT ART) <span class="text-green-400">▲ +18.9%</span></span>
+                <span>RAYQUAZA VMAX <span class="text-white">▬ 0.0%</span></span>
+                <span>GENGAR EX (FA) <span class="text-green-400">▲ +8.1%</span></span>
+            </div>
+            <!-- Duplicate for infinite loop -->
+            <div class="flex gap-16 font-mono text-[10px] tracking-widest text-gray-500 uppercase px-8">
+                <span>CHARIZARD EX (SIR) <span class="text-green-400">▲ +12.4%</span></span>
+                <span>MEWTWO VSTAR <span class="text-green-400">▲ +5.2%</span></span>
+                <span>PIKACHU VMAX <span class="text-red-500">▼ -2.1%</span></span>
+                <span>GIRATINA V (ALT ART) <span class="text-green-400">▲ +18.9%</span></span>
+                <span>RAYQUAZA VMAX <span class="text-white">▬ 0.0%</span></span>
+                <span>GENGAR EX (FA) <span class="text-green-400">▲ +8.1%</span></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Custom Cursor Movement
+        const cursor = document.getElementById('custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.transform = `translate(${e.clientX - 10}px, ${e.clientY - 10}px)`;
+        });
+
+        // 3D Card Tilt Logic
+        const card = document.getElementById('card-3d');
+        const shine = document.getElementById('holo-shine');
+
+        document.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            // Rotation calculation
+            const rotateX = (y - centerY) / 10;
+            const rotateY = (centerX - x) / 10;
+
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+            // Holographic Shine Position
+            const shineX = (x / rect.width) * 100;
+            const shineY = (y / rect.height) * 100;
+            shine.style.backgroundPosition = `${shineX}% ${shineY}%`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        });
+
+        // Dynamic Theme Switcher
+        function changeTheme(type) {
+            const accent = document.getElementById('hero-accent');
+            const hp = document.getElementById('card-hp');
+            const art = document.getElementById('card-art');
+            const glow = document.querySelector('#ambient-glow div');
+
+            const themes = {
+                electric: { 
+                    color: '#00F3FF', 
+                    gradient: 'from-[#00F3FF] to-[#BC00FF]', 
+                    hpText: 'HP 280 ⚡',
+                    img: 'http://googleusercontent.com/image_collection/image_retrieval/10209861564328072758_0'
+                },
+                fire: { 
+                    color: '#FF4500', 
+                    gradient: 'from-[#FF4500] to-[#FFD700]', 
+                    hpText: 'HP 330 🔥',
+                    img: 'http://googleusercontent.com/image_collection/image_retrieval/8804782157981714435_0'
+                },
+                psychic: { 
+                    color: '#BC00FF', 
+                    gradient: 'from-[#BC00FF] to-[#00F3FF]', 
+                    hpText: 'HP 310 👁️',
+                    img: 'http://googleusercontent.com/image_collection/image_retrieval/1977513922147494285_0'
+                }
+            };
+
+            const selected = themes[type];
+            accent.className = `text-transparent bg-clip-text bg-gradient-to-r ${selected.gradient} theme-transition`;
+            hp.textContent = selected.hpText;
+            hp.style.color = selected.color;
+            glow.style.backgroundColor = selected.color;
+            cursor.style.background = selected.color;
+            
+            // Temporary simple visual change for Art
+            art.style.filter = `hue-rotate(${type === 'fire' ? '0' : type === 'electric' ? '180' : '280'}deg)`;
+        }
+    </script>
+</body>
+</html>
